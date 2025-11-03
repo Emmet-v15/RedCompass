@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "redcompass",
+  "version": "${version}",
+  "name": "RedCompass",
+  "description": "",
+  "authors": [],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "icon": "assets/redcompass/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-datagen": [
+      "studio.v15.minecraft.redcompass.client.RedcompassDataGenerator"
+    ],
+    "client": [
+      "studio.v15.minecraft.redcompass.client.RedcompassClient"
+    ],
+    "main": [
+      "studio.v15.minecraft.redcompass.Redcompass"
+    ]
+  },
+  "mixins": [
+    "redcompass.mixins.json",
+    {
+      "config": "redcompass.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
